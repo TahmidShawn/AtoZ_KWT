@@ -1,27 +1,9 @@
 import { useState } from "react";
-import {
-    ChevronLeft,
-    ChevronRight,
-} from "lucide-react";
-
-import { Button } from "@/components/ui/button";
 
 const ProductGallery = ({ product }) => {
     const [activeImage, setActiveImage] = useState(0);
 
     const images = product.images;
-
-    const previousImage = () => {
-        setActiveImage((current) =>
-            current === 0 ? images.length - 1 : current - 1,
-        );
-    };
-
-    const nextImage = () => {
-        setActiveImage((current) =>
-            current === images.length - 1 ? 0 : current + 1,
-        );
-    };
 
     return (
         <div className="flex flex-col gap-2.5 md:flex-row md:gap-3 lg:h-full">
@@ -63,29 +45,6 @@ const ProductGallery = ({ product }) => {
                         </span>
                     )}
 
-                    {images.length > 1 && (
-                        <>
-                            <Button
-                                type="button"
-                                variant="outline"
-                                size="icon"
-                                onClick={previousImage}
-                                className="absolute top-1/2 inset-s-3 -translate-y-1/2 rounded-none rounded-tl-lg rounded-tr-lg border-border bg-background/95 shadow-sm hover:bg-background md:inset-s-4"
-                            >
-                                <ChevronLeft className="size-4 rtl:rotate-180" />
-                            </Button>
-
-                            <Button
-                                type="button"
-                                variant="outline"
-                                size="icon"
-                                onClick={nextImage}
-                                className="absolute top-1/2 inset-e-3 -translate-y-1/2 rounded-none rounded-tl-lg rounded-tr-lg border-border bg-background/95 shadow-sm hover:bg-background md:inset-e-4"
-                            >
-                                <ChevronRight className="size-4 rtl:rotate-180" />
-                            </Button>
-                        </>
-                    )}
                 </div>
             </div>
         </div>

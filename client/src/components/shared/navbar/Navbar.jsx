@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-// import cwtLogo from "@/assets/cwt-logo.jpg";
+import atoZLogo from "@/assets/pnga2z.png";
 import useAuth from "@/hooks/useAuth";
 import useGet from "@/hooks/useGet";
 import usePost from "@/hooks/usePost";
@@ -240,20 +240,20 @@ const Navbar = () => {
                     : "bg-background/95 shadow-sm backdrop-blur-md"
             }`}
         >
-            <div className="wrapper flex h-16 items-center gap-2 sm:h-17 sm:gap-4">
+            <div className="wrapper flex h-[96px] flex-wrap content-start items-center gap-x-2 gap-y-1 pt-1 md:h-17 md:flex-nowrap md:gap-4 md:pt-0">
                 
                 <Link
                     to="/"
                     aria-label="AtoZ KWT home"
-                    className="flex shrink-0 items-center gap-2"
+                    className="order-1 flex shrink-0 items-center gap-2 md:order-none"
                 >
-                    {/* <img
-                        src={cwtLogo}
+                    <img
+                        src={atoZLogo}
                         alt="AtoZ KWT logo"
-                        className="h-12 w-16 rounded-tl-xl rounded-tr-xl object-cover"
-                    /> */}
+                        className="h-10 w-10 object-contain sm:h-12 sm:w-12 md:h-15 md:w-15"
+                    />
 
-                    <span className="hidden text-lg font-bold tracking-tight sm:block">
+                    <span className="text-base font-bold tracking-tight sm:text-xl">
                         AtoZ KWT
                     </span>
                 </Link>
@@ -263,7 +263,7 @@ const Navbar = () => {
                 
                 <form
                     onSubmit={handleSearch}
-                    className="mx-auto w-full min-w-0 max-w-xl"
+                    className="order-3 w-full min-w-0 basis-full md:order-none md:mx-auto md:max-w-xl md:basis-auto"
                     role="search"
                 >
                     <div ref={searchContainerRef} className="relative">
@@ -289,8 +289,18 @@ const Navbar = () => {
                             aria-expanded={showSearchSuggestions}
                             aria-controls="navbar-search-suggestions"
                             autoComplete="off"
-                            className="h-10 rounded-none rounded-tl-xl rounded-tr-xl border-border bg-card ps-10 pe-4 text-start text-foreground shadow-none transition-all duration-300 placeholder:text-muted-foreground [direction:inherit] focus-visible:ring-1 focus-visible:ring-primary/30"
+                            className="h-9 rounded-none rounded-tl-xl rounded-tr-xl border-border bg-card ps-10 pe-24 text-start text-foreground shadow-none transition-all duration-300 placeholder:text-muted-foreground [direction:inherit] focus-visible:ring-1 focus-visible:ring-primary/30"
                         />
+
+                        <Button
+                            type="submit"
+                            variant="asymmetric"
+                            aria-label={isArabic ? "بحث" : "Search"}
+                            title={isArabic ? "بحث" : "Search"}
+                            className="absolute inset-y-0 end-0 h-full w-20 rounded-none rounded-tr-xl px-2"
+                        >
+                            {isArabic ? "بحث" : "Search"}
+                        </Button>
 
                         {showSearchSuggestions && (
                             <div
@@ -363,7 +373,7 @@ const Navbar = () => {
                 </form>
 
                 
-                <Link to="/order-tracking" className="hidden shrink-0 md:block">
+                <Link to="/order-tracking" className="order-2 hidden shrink-0 md:order-none md:block">
                     <Button
                         type="button"
                         variant="ghost"
@@ -377,7 +387,7 @@ const Navbar = () => {
                 </Link>
 
                 
-                <div className="flex shrink-0 items-center gap-1">
+                <div className="order-2 ml-auto flex shrink-0 items-center gap-1 md:order-none md:ml-0">
                     
                     {(isCustomer || isGuest) && (
                         <Link to="/cart" className="relative hidden md:block">
@@ -481,7 +491,7 @@ const Navbar = () => {
                             <Button
                                 type="button"
                                 variant="outline-asymmetric"
-                                className="bg-card px-2.5 text-foreground sm:px-3"
+                                className="h-7 bg-card px-2.5 text-foreground sm:h-8 sm:px-3"
                             >
                                 <User className="h-4 w-4" />
 
@@ -501,7 +511,7 @@ const Navbar = () => {
                     >
                         <Languages className="h-4 w-4" />
 
-                        <span className="hidden sm:inline">
+                        <span>
                             {t.nav.language}
                         </span>
                     </Button>

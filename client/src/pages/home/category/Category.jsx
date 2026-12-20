@@ -121,7 +121,7 @@ const Category = () => {
                                     <img
                                         src={category.imageUrl}
                                         alt={category.name[language]}
-                                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-125"
                                         loading="lazy"
                                     />
 

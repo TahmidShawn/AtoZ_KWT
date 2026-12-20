@@ -176,7 +176,7 @@ const HotDeals = ({ eyebrow, title, subtitle, limit = 8 } = {}) => {
                                             <img
                                                 src={image}
                                                 alt={cakeName}
-                                                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-125"
                                                 loading="lazy"
                                             />
                                         ) : (

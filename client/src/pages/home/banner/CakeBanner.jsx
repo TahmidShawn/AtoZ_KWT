@@ -39,7 +39,7 @@ const CakeBanner = () => {
         >
             <HomeDecorativeBackground />
 
-            <div className="wrapper relative grid w-full items-center gap-3 py-8 pt-16 sm:gap-5 sm:py-10 sm:pt-17 lg:min-h-[640px] lg:grid-cols-[1fr_1.1fr_1fr] lg:gap-8 lg:py-12 lg:pt-17">
+            <div className="wrapper relative grid w-full items-center gap-3 py-8 pt-[104px] sm:gap-5 sm:py-10 md:pt-17 lg:min-h-[640px] lg:grid-cols-[1fr_1.1fr_1fr] lg:gap-8 lg:py-12 lg:pt-17">
                 <motion.div
                     {...enterFrom(language === "ar" ? -24 : 24)}
                     className="order-1 flex flex-col items-center text-center lg:items-start lg:text-start"

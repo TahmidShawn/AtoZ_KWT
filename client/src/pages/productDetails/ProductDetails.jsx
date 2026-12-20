@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
     Loader2,
+    MessageSquare,
     Minus,
     Plus,
     ShoppingBag,
@@ -80,6 +81,7 @@ const ProductDetails = () => {
     const [quantity, setQuantity] = useState(1);
     const [activeTab, setActiveTab] = useState("reviews");
     const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
+    const reviewsSectionRef = useRef(null);
 
     const {
         data: cakeResponse,
@@ -164,6 +166,14 @@ const ProductDetails = () => {
 
     const decreaseQuantity = () => {
         setQuantity((current) => Math.max(current - 1, 1));
+    };
+
+    const handleViewReviews = () => {
+        setActiveTab("reviews");
+        reviewsSectionRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+        });
     };
 
     const handleAddToCart = () => {
@@ -277,7 +287,7 @@ const ProductDetails = () => {
             <section className="py-6 md:py-8 lg:py-10">
                 <div className="wrapper">
                     <div className="flex flex-col gap-7 md:gap-9 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-stretch lg:gap-12">
-                        <div className="md:mx-auto md:w-2/3 lg:mx-0 lg:h-full lg:max-h-[26rem] lg:w-full lg:max-w-[38rem]">
+                        <div className="mx-auto w-[94%] max-w-[34rem] md:w-2/3 lg:mx-0 lg:h-full lg:max-h-[24rem] lg:w-full">
                             <ProductGallery product={product} />
                         </div>
 
@@ -294,7 +304,16 @@ const ProductDetails = () => {
 
                             
                             <div className="mt-4 flex flex-wrap items-center gap-3">
-                                <div className="flex items-center gap-1.5">
+                                <button
+                                    type="button"
+                                    onClick={handleViewReviews}
+                                    aria-label={
+                                        isArabic
+                                            ? `عرض المراجعات (${product.numReviews})`
+                                            : `View reviews (${product.numReviews})`
+                                    }
+                                    className="flex items-center gap-1.5 rounded-sm text-start transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                                >
                                     <Star className="size-4 fill-primary text-primary" />
 
                                     <span className="text-sm font-bold lg:text-[13px]">
@@ -305,7 +324,18 @@ const ProductDetails = () => {
                                         ({product.numReviews}{" "}
                                         {isArabic ? "مراجعة" : "reviews"})
                                     </span>
-                                </div>
+                                </button>
+
+                                <Button
+                                    type="button"
+                                    variant="outline-asymmetric"
+                                    size="sm"
+                                    onClick={handleViewReviews}
+                                    className="h-7 gap-1.5 border-primary/50 bg-primary/5 px-2.5 text-xs text-primary hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                                >
+                                    <MessageSquare className="size-3.5" />
+                                    {isArabic ? "عرض المراجعات" : "Read reviews"}
+                                </Button>
 
                                 <span className="h-4 w-px bg-border" />
 
@@ -467,11 +497,11 @@ const ProductDetails = () => {
                                     <div className="flex min-w-0 gap-2">
                                         <Button
                                             type="button"
-                                            variant="outline-asymmetric"
+                                            variant="asymmetric"
                                             size="lg"
                                             disabled={isOutOfStock || isAddingToCart}
                                             onClick={handleAddToCart}
-                                            className="h-11 min-w-0 flex-1 gap-2 border-2 border-primary text-xs font-semibold text-primary hover:border-primary hover:bg-primary/5 hover:text-primary disabled:opacity-100 sm:text-sm"
+                                            className="h-11 min-w-0 flex-1 rounded-xl gap-2 bg-[#e2a51a] text-xs font-semibold text-black hover:bg-[#c98e10] hover:text-black disabled:opacity-100 sm:text-sm"
                                         >
                                             {isAddingToCart ? (
                                                 <Loader2 className="size-4 animate-spin" />
@@ -499,7 +529,7 @@ const ProductDetails = () => {
                                             size="lg"
                                             disabled={isOutOfStock}
                                             onClick={handleBuyNow}
-                                            className="h-11 min-w-0 flex-1 gap-2 text-xs font-semibold sm:text-sm"
+                                            className="h-11 min-w-0 flex-1 rounded-xl gap-2 text-xs font-semibold sm:text-sm"
                                         >
                                             <ShoppingBag className="size-4" />
                                             <span>
@@ -518,7 +548,10 @@ const ProductDetails = () => {
             <ProductAddOns />
 
             
-            <section className="border-t border-border bg-secondary/15 py-10 md:py-14">
+            <section
+                ref={reviewsSectionRef}
+                className="scroll-mt-[104px] border-t border-border bg-secondary/15 py-10 md:scroll-mt-20 md:py-14"
+            >
                 <div className="wrapper">
                     
                     <div className="flex border-b border-border">

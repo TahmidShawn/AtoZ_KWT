@@ -30,7 +30,7 @@ const CakeCard = ({
                     <img
                         src={image}
                         alt={cake.name?.[language] || ""}
-                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-125"
                         loading="lazy"
                     />
                 ) : (

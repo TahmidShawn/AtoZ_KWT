@@ -10,7 +10,7 @@ const RootLayout = () => {
     return (
         <div className="flex min-h-screen flex-col">
             <Navbar />
-            <main className={isHomePage ? "flex-1" : "flex-1 pt-16 sm:pt-17"}>
+            <main className={isHomePage ? "flex-1" : "flex-1 pt-[104px] md:pt-17"}>
                 <Outlet />
             </main>
             <Footer />

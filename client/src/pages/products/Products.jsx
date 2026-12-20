@@ -535,7 +535,7 @@ const Products = () => {
                                                                         language
                                                                     ] || ""
                                                                 }
-                                                                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                                                                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-125"
                                                                 loading="lazy"
                                                             />
                                                         ) : (
@@ -582,7 +582,7 @@ const Products = () => {
                                                             </p>
                                                         )}
 
-                                                        <h3 className="line-clamp-2 min-h-10 text-sm font-semibold tracking-tight text-card-foreground md:text-base">
+                                                        <h3 className="line-clamp-2 min-h-5 text-sm font-semibold tracking-tight text-card-foreground md:text-base">
                                                             {
                                                                 cake.name?.[
                                                                     language
@@ -590,7 +590,7 @@ const Products = () => {
                                                             }
                                                         </h3>
 
-                                                        <div className="mt-auto pt-4">
+                                                        <div className="mt-1">
                                                             <div className="flex min-w-0 items-baseline gap-1.5">
                                                                 <span className="text-base font-extrabold tracking-tight text-foreground md:text-lg">
                                                                     {Number(
